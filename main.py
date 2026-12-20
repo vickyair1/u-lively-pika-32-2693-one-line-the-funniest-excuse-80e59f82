@@ -1,11 +1,19 @@
-import os
+"""Write the one-line excuse entry to /output/entry.txt."""
 
-ENTRY = "Calling in sick: the pharmacy cashier took one look at me, slid the tissues over like a bartender, and whispered, 'Tell work I said no.'"
+from pathlib import Path
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+OUTPUT_PATH = Path("/output/entry.txt")
+ENTRY = (
+    "Calling in sick: the pharmacy cashier took one look at me, "
+    "slid the tissues over like a bartender, and whispered, "
+    "'Tell work I said no.'"
+)
+
+
+def write_entry(destination):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY, encoding="utf-8", newline="")
+
 
 if __name__ == "__main__":
-    main()
+    write_entry(OUTPUT_PATH)
